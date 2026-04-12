@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Study Notes - Smart Prep</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+    </style>
+</head>
+<body class="bg-[#f1f5f9] p-6 md:p-12 font-sans min-h-screen">
+
+    <div class="max-w-4xl mx-auto">
+        
+        <div class="flex justify-between items-start mb-10">
+            <div>
+                <h1 class="text-[34px] font-black text-[#1e293b] tracking-tight flex items-center">
+                    <span class="mr-3 text-2xl">📝</span> My Study Notes
+                </h1>
+                <p class="text-slate-500 text-sm font-medium mt-1">Keep track of important interview pointers.</p>
+            </div>
+            <a href="{{ url_for('dashboard') }}" class="flex items-center gap-2 px-6 py-2.5 bg-white border border-slate-200 rounded-xl text-slate-600 text-[13px] font-bold hover:bg-slate-50 transition-all shadow-sm">
+                ← Back to Dashboard
+            </a>
+        </div>
+
+        <div class="bg-white p-10 rounded-[2.5rem] shadow-sm border border-slate-100 mb-12">
+            <form action="/save_note" method="POST" id="noteForm">
+                <label class="block text-[10px] font-bold text-slate-400 mb-4 uppercase tracking-[0.2em]">Write a new note</label>
+                
+                <input type="hidden" name="note_id" id="note_id">
+                
+                <textarea name="note" id="note_textarea" required
+                    class="w-full h-40 p-8 bg-[#fbfcfd] border border-slate-200 rounded-[2rem] outline-none focus:border-blue-400 focus:bg-white transition-all text-slate-700 shadow-inner placeholder:text-slate-300 font-medium" 
+                    placeholder="Start typing your important points here..."></textarea>
+                
+                <div class="flex gap-4 mt-8">
+                    <button type="submit" id="save_btn" class="bg-[#111827] text-white px-10 py-3.5 rounded-2xl font-bold hover:bg-black transition-all shadow-lg shadow-slate-200 active:scale-95 text-[14px]">
+                        Save Note
+                    </button>
+                    <button type="button" id="cancel_btn" onclick="resetForm()" class="hidden bg-slate-100 text-slate-500 px-8 py-3.5 rounded-2xl font-bold hover:bg-slate-200 transition-all text-[14px]">
+                        Cancel Edit
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <h2 class="text-xl font-bold mb-6 text-slate-700 flex items-center gap-2">
+            <span class="h-6 w-1 bg-emerald-500 rounded-full"></span>
+            Recent Notes
+        </h2>
+        
+        <div class="space-y-5">
+    {% for n in notes %}
+    <div class="group relative bg-white p-8 rounded-[2rem] border-l-[6px] border-[#111827] shadow-sm flex justify-between items-center transition-all hover:shadow-md">
+        
+        <p id="text-{{ n.id }}" class="text-slate-600 leading-relaxed font-medium pr-10">
+            {{ n.text }}
+        </p>
+        
+        <div class="flex gap-3 shrink-0 ml-auto">
+            <button onclick="editNote('{{ n.id }}', 'text-{{ n.id }}')" 
+                    class="p-3 bg-blue-50 text-blue-500 rounded-xl hover:bg-blue-600 hover:text-white transition-all shadow-sm">
+                ✏️
+            </button>
+            <a href="/delete_note/{{ n.id }}" 
+               onclick="return confirm('Are you sure?')" 
+               class="p-3 bg-red-50 text-red-500 rounded-xl hover:bg-red-500 hover:text-white transition-all shadow-sm">
+                🗑️
+            </a>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+    <script>
+        function editNote(id, textId) {
+            const textContent = document.getElementById(textId).innerText;
+            document.getElementById('note_id').value = id;
+            document.getElementById('note_textarea').value = textContent;
+            
+            document.getElementById('save_btn').innerText = "Update Note";
+            document.getElementById('save_btn').classList.replace('bg-[#111827]', 'bg-blue-600');
+            document.getElementById('cancel_btn').classList.remove('hidden');
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            document.getElementById('note_textarea').focus();
+        }
+
+        function resetForm() {
+            document.getElementById('note_id').value = "";
+            document.getElementById('note_textarea').value = "";
+            document.getElementById('save_btn').innerText = "Save Note";
+            document.getElementById('save_btn').classList.remove('bg-blue-600');
+            document.getElementById('save_btn').classList.add('bg-[#111827]');
+            document.getElementById('cancel_btn').classList.add('hidden');
+        }
+    </script>
+</body>
+</html>

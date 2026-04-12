@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Favorites - Smart Prep</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    </style>
+</head>
+<body class="bg-[#f1f5f9] p-6 md:p-12 font-sans min-h-screen">
+
+    <div class="max-w-4xl mx-auto">
+        
+        <div class="flex justify-between items-start mb-10">
+            <div>
+                <h1 class="text-[34px] font-black text-[#1e293b] tracking-tight flex items-center">
+                    <span class="mr-3 text-3xl text-yellow-500">⭐</span> Favorites
+                </h1>
+                <p class="text-slate-500 text-sm font-medium mt-1">Quick access to your most important questions.</p>
+            </div>
+            <a href="{{ url_for('dashboard') }}" class="flex items-center gap-2 px-6 py-2.5 bg-white border border-slate-200 rounded-xl text-slate-600 text-[13px] font-bold hover:bg-slate-50 transition-all shadow-sm">
+                ← Back to Dashboard
+            </a>
+        </div>
+
+        <div class="bg-white p-10 rounded-[2.5rem] shadow-sm border border-slate-100 mb-12">
+            <form action="/add_favorite" method="POST" id="favForm">
+                <p class="text-[10px] font-bold text-slate-400 mb-4 uppercase tracking-[0.2em]">New Question</p>
+                
+                <input type="hidden" name="fav_id" id="fav_id">
+                
+                <input type="text" name="fav_text" id="fav_input" required
+                    class="w-full p-6 bg-[#fbfcfd] border border-slate-200 rounded-2xl outline-none focus:border-yellow-400 focus:bg-white transition-all text-slate-700 mb-8 font-medium shadow-inner" 
+                    placeholder="Type a question to save...">
+                
+                <div class="flex gap-4">
+                    <button type="submit" id="main_btn" class="bg-[#111827] text-white px-10 py-3.5 rounded-2xl font-bold hover:bg-black transition-all shadow-lg shadow-slate-200 active:scale-95 text-[14px]">
+                        + Add to Favorites
+                    </button>
+                    <button type="button" id="cancel_btn" onclick="resetForm()" class="hidden bg-slate-100 text-slate-500 px-8 py-3.5 rounded-2xl font-bold hover:bg-slate-200 transition-all text-[14px]">
+                        Cancel
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <h2 class="text-xl font-bold mb-6 text-slate-700 flex items-center gap-2">
+            <span class="h-6 w-1 bg-yellow-400 rounded-full"></span>
+            Saved Favorites
+        </h2>
+        
+        <div class="space-y-5">
+            {% for f in favorites %}
+            <div class="group relative bg-white p-6 rounded-[2rem] border border-slate-50 shadow-sm flex justify-between items-center transition-all hover:shadow-md">
+                <p id="text-{{ f.id }}" class="text-slate-600 font-semibold pl-4">{{ f.text }}</p>
+                
+                <div class="flex gap-3 items-center ml-auto">
+                    <div class="flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                        <button onclick="editFav('{{ f.id }}', 'text-{{ f.id }}')" 
+                                class="p-3 bg-blue-50 text-blue-500 rounded-xl hover:bg-blue-600 hover:text-white transition-all shadow-sm">
+                            ✏️
+                        </button>
+                        <a href="/delete_favorite/{{ f.id }}" 
+                           onclick="return confirm('Are you sure?')"
+                           class="p-3 bg-red-50 text-red-500 rounded-xl hover:bg-red-500 hover:text-white transition-all shadow-sm">
+                            🗑️
+                        </a>
+                    </div>
+                    <span class="text-yellow-400 text-xl ml-4">⭐</span>
+                </div>
+            </div>
+            {% else %}
+            <div class="text-center py-16 bg-white rounded-[3rem] border-2 border-dashed border-slate-200">
+                <p class="text-slate-400 italic font-medium">No favorites saved yet. Start building your list!</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <script>
+        function editFav(id, textId) {
+            const currentText = document.getElementById(textId).innerText;
+            document.getElementById('fav_id').value = id;
+            document.getElementById('fav_input').value = currentText;
+            
+            document.getElementById('main_btn').innerText = "Update Favorite";
+            document.getElementById('main_btn').classList.replace('bg-[#111827]', 'bg-blue-600');
+            document.getElementById('cancel_btn').classList.remove('hidden');
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            document.getElementById('fav_input').focus();
+        }
+
+        function resetForm() {
+            document.getElementById('fav_id').value = "";
+            document.getElementById('fav_input').value = "";
+            document.getElementById('main_btn').innerText = "+ Add to Favorites";
+            document.getElementById('main_btn').classList.remove('bg-blue-600');
+            document.getElementById('main_btn').classList.add('bg-[#111827]');
+            document.getElementById('cancel_btn').classList.add('hidden');
+        }
+    </script>
+</body>
+</html>

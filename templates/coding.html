@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 p-6 md:p-10 font-sans min-h-screen">
+    <div class="max-w-6xl mx-auto">
+        <div class="flex justify-between items-center mb-8">
+            <h1 class="text-4xl font-extrabold text-black-600">Coding Practice</h1>
+            <select id="lang_select" class="p-3 bg-white border-2 border-slate-200 rounded-xl font-bold shadow-sm">
+                {% for lang in languages %}
+                <option value="{{ lang.id }}">{{ lang.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div class="bg-[#1e1e1e] rounded-[2rem] shadow-2xl border-4 border-slate-800 overflow-hidden">
+                <div class="bg-slate-800 p-4 text-slate-400 text-xs font-mono flex justify-between border-b border-slate-700">
+                    <span>main code editor</span>
+                    <span class="text-green-400 animate-pulse">● Live Editor</span>
+                </div>
+                <textarea id="code_area" class="w-full h-[500px] p-6 font-mono text-sm bg-[#1e1e1e] text-slate-100 outline-none resize-none" 
+                    placeholder="Write your code here...">print("Hello World!")</textarea>
+                <div class="p-4 bg-[#1e1e1e]">
+                    <button onclick="runNow()" id="run_btn" class="bg-blue-600 text-white px-10 py-3 rounded-2xl font-bold hover:bg-blue-700 transition-all active:scale-95 shadow-lg shadow-blue-900/20">
+                        ▶ Run Code
+                    </button>
+                </div>
+            </div>
+
+            <div class="bg-[#0d1117] rounded-[2rem] shadow-2xl p-8 border-4 border-slate-800">
+                <h3 class="text-slate-500 font-bold uppercase text-xs mb-4 tracking-widest">Output Terminal:</h3>
+                <pre id="output_box" class="font-mono text-green-400 whitespace-pre-wrap text-sm leading-relaxed">System ready. Click Run to execute...</pre>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        async function runNow() {
+            const code = document.getElementById('code_area').value;
+            const lang = document.getElementById('lang_select').value;
+            const out = document.getElementById('output_box');
+            const btn = document.getElementById('run_btn');
+
+            out.innerText = "Compiling and Running...";
+            out.classList.remove('text-red-400');
+            out.classList.add('text-green-400');
+            btn.innerText = "⌛ Working...";
+            btn.disabled = true;
+
+            try {
+                const response = await fetch('/run_code', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ code: code, language: lang })
+                });
+                const data = await response.json();
+                out.innerText = data.output;
+            } catch (err) {
+                out.innerText = "Error: Could not reach the server.";
+                out.classList.add('text-red-400');
+            } finally {
+                btn.innerText = "▶ Run Code";
+                btn.disabled = false;
+            }
+        }
+    </script>
+    <script src="{{ url_for('static', filename='js/code_editor.js') }}"></script>
+</body>
+</html>

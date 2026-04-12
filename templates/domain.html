@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Domain-Wise Questions - Smart Prep</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .domain-card {
+            border: 1px solid #f1f5f9;
+            background: #ffffff;
+            border-radius: 2rem;
+            transition: all 0.3s ease;
+        }
+        .domain-card:hover { transform: translateY(-5px); box-shadow: 0 15px 30px -10px rgba(0, 0, 0, 0.05); }
+        .custom-scrollbar::-webkit-scrollbar { width: 5px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+    </style>
+</head>
+<body class="bg-[#f1f5f9] min-h-screen p-8 md:p-12">
+
+    <div class="max-w-7xl mx-auto mb-10 flex justify-between items-start">
+        <div>
+            <h1 class="text-[32px] font-[800] text-[#1e293b] tracking-tight">Core CS Modules</h1>
+            <p class="text-slate-500 text-sm font-medium mt-1">Master subjects with curated technical assessments.</p>
+        </div>
+        <a href="{{ url_for('dashboard') }}" class="flex items-center gap-2 px-5 py-2.5 bg-white border border-slate-200 rounded-xl text-slate-600 text-[13px] font-[700] hover:bg-slate-50 transition-all shadow-sm">
+            ← Back to Dashboard
+        </a>
+    </div>
+
+    <div class="max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {% set outer_loop = [0] %}
+            {% for topic, questions in domains.items() %}
+            {% if outer_loop.append(outer_loop.pop() + 1) %}{% endif %}
+            
+            <div class="domain-card p-8 flex flex-col justify-between shadow-sm">
+                <div>
+                    <span class="text-[9px] font-bold text-blue-600 bg-blue-50 px-3 py-1 rounded-md uppercase tracking-widest">Module {{ outer_loop[0] }}</span>
+                    <h3 class="mt-4 font-bold text-[22px] text-[#1e293b] leading-tight">{{ topic }}</h3>
+                    <p class="text-slate-400 text-[12px] mt-2 mb-8">Technical assessment for core concepts.</p>
+                </div>
+                
+                <button onclick="toggleModal('modal-{{ outer_loop[0] }}', true)" 
+                        class="w-full bg-[#111827] text-white py-3 rounded-xl text-[13px] font-bold hover:bg-blue-600 transition-all active:scale-95 shadow-lg">
+                    Practice Now
+                </button>
+            </div>
+
+            <div id="modal-{{ outer_loop[0] }}" class="hidden fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-50 flex items-center justify-center p-6">
+                <div class="bg-white w-full max-w-5xl max-h-[85vh] rounded-[3rem] shadow-2xl overflow-hidden flex flex-col border border-white">
+                    
+                    <div class="flex justify-between items-center px-10 py-7 border-b border-slate-50">
+                        <div class="flex items-center gap-4">
+                            <div class="h-8 w-1.5 bg-blue-600 rounded-full"></div>
+                            <h3 class="text-[24px] font-black text-[#0f172a]">{{ topic }}</h3>
+                        </div>
+                        <button onclick="toggleModal('modal-{{ outer_loop[0] }}', false)" class="h-9 w-9 flex items-center justify-center rounded-full bg-slate-50 text-slate-400 hover:text-red-500 font-bold">✕</button>
+                    </div>
+
+                    <div class="flex-grow p-10 overflow-y-auto custom-scrollbar bg-[#f8fafc] space-y-8">
+                        {% for q_item in questions %}
+                        <div class="bg-white border border-slate-100 rounded-[2rem] p-8 shadow-sm">
+                            <div class="flex items-center gap-3 mb-6">
+                                <span class="text-black-600 font-bold text-[16px]">{{ loop.index }}.</span>
+                                <span class="font-bold text-[#1e293b] text-[18px] tracking-tight">{{ q_item.q }}</span>
+                            </div>
+                            
+                            <textarea id="input-{{ outer_loop[0] }}-{{ loop.index }}" 
+                                      class="w-full p-6 bg-[#fbfcfd] border border-slate-200 rounded-[1.2rem] text-[14px] text-slate-600 outline-none focus:border-blue-500 transition-all shadow-inner placeholder:text-slate-300" 
+                                      placeholder="Type your technical answer..."></textarea>
+
+                            <div class="flex gap-3 mt-6">
+                                <button onclick="evaluateSmart('{{ outer_loop[0] }}-{{ loop.index }}', '{{ q_item.a }}')" 
+                                        class="bg-[#111827] text-white text-[12px] font-bold py-3 px-8 rounded-xl hover:bg-black-700 transition-all active:scale-95">
+                                    Evaluate
+                                </button>
+                                <button onclick="document.getElementById('ref-{{ outer_loop[0] }}-{{ loop.index }}').classList.toggle('hidden')" 
+                                        class="bg-white border border-slate-200 text-slate-400 text-[12px] font-bold py-3 px-8 rounded-xl hover:bg-slate-50">
+                                    Show Reference
+                                </button>
+                            </div>
+
+                            <div id="notify-{{ outer_loop[0] }}-{{ loop.index }}" class="hidden mt-4 p-4 rounded-xl text-[12px] font-bold border"></div>
+                            
+                            <div id="ref-{{ outer_loop[0] }}-{{ loop.index }}" class="hidden mt-4 p-6 bg-blue-50/50 text-[#0369a1] text-[13px] rounded-xl border border-blue-100 italic">
+                                {{ q_item.a }}
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <script>
+        function toggleModal(id, show) {
+            document.getElementById(id).classList.toggle('hidden', !show);
+        }
+
+        function evaluateSmart(uniqueId, refAnswer) {
+            const userInput = document.getElementById('input-' + uniqueId).value.toLowerCase().trim();
+            const notify = document.getElementById('notify-' + uniqueId);
+            
+            if (!userInput) {
+                notify.className = "mt-4 p-4 rounded-xl text-[12px] font-bold border block bg-orange-50 text-orange-700 border-orange-100";
+                notify.innerText = "Please provide an answer.";
+                return;
+            }
+
+            const refWords = refAnswer.toLowerCase().split(/\s+/).filter(w => w.length > 3);
+            let matches = 0;
+            refWords.forEach(word => { if (userInput.includes(word)) matches++; });
+
+            const score = Math.round((matches / refWords.length) * 100);
+            notify.classList.remove('hidden');
+
+            if (score >= 50) {
+                notify.className = "mt-4 p-4 rounded-xl text-[12px] font-bold border block bg-emerald-50 text-emerald-700 border-emerald-100";
+                notify.innerText = "✅ Technical match verified.";
+            } else {
+                notify.className = "mt-4 p-4 rounded-xl text-[12px] font-bold border block bg-rose-50 text-rose-700 border-rose-100";
+                notify.innerText = "❌ Low match. Check the reference answer.";
+            }
+        }
+    </script>
+</body>
+</html>

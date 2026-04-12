@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 p-6 md:p-10 font-sans min-h-screen">
+
+    <div class="max-w-4xl mx-auto">
+        <h1 class="text-4xl font-extrabold mb-8 text-black-700 text-center">HR Interview Preparation</h1>
+        
+        <div class="bg-white p-8 rounded-3xl border border-slate-100 shadow-sm mb-10">
+            <p class="text-slate-600 leading-relaxed text-lg italic">
+                "HR interviews are designed to test your personality, communication, and cultural fit. Below you will find common questions and suggested ways to answer them."
+            </p>
+        </div>
+
+        <div class="space-y-6">
+            {% for item in questions %}
+            <div class="bg-white p-8 rounded-[2rem] border border-slate-200 shadow-sm hover:border-indigo-400 transition-all group">
+                <div class="flex items-start gap-4">
+                    <span class="bg-indigo-100 text-indigo-600 font-bold px-3 py-1 rounded-lg text-sm">{{ loop.index }}</span>
+                    <div class="flex-grow">
+                        <h3 class="text-xl font-bold text-slate-800 mb-3 group-hover:text-indigo-600 transition-colors">
+                            {{ item.q }}
+                        </h3>
+                        <div class="bg-slate-50 p-5 rounded-2xl border border-slate-100">
+                            <p class="text-slate-600 leading-relaxed">
+                                <span class="font-bold text-indigo-500 uppercase text-[10px] block mb-1 tracking-widest">How to Answer:</span>
+                                {{ item.a }}
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="mt-12 p-6 bg-indigo-600 rounded-3xl text-white flex items-center justify-between">
+            <div>
+                <h4 class="font-bold text-xl">Quick Tip!</h4>
+                <p class="text-indigo-100">Always use the STAR method for behavioral questions.</p>
+            </div>
+            <div class="text-4xl opacity-50">💡</div>
+        </div>
+    </div>
+
+</body>
+</html>

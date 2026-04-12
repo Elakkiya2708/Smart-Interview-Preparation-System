@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="user-session" content="{{ username if username else '' }}">
+    <title>Login | AI Interviewer</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-slate-50 to-slate-200 text-slate-900 flex justify-center items-center min-h-screen p-4">
+
+<div class="glass-effect p-8 md:p-12 rounded-[2.5rem] w-full max-w-md shadow-[0_20px_50px_rgba(0,0,0,0.1)] border border-white/50">
+    <!-- Logo or Icon -->
+    <div class="flex justify-center mb-6">
+        <div class="bg-blue-600 p-3 rounded-2xl shadow-lg shadow-blue-200">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.040L3 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622l-.382-3.016z" />
+            </svg>
+        </div>
+    </div>
+
+    <h2 class="text-3xl font-extrabold mb-2 text-center text-slate-800 tracking-tight">Welcome Back</h2>
+    <p class="text-slate-500 text-center mb-10 font-medium">Elevate your career with AI</p>
+
+    {% if error %}
+    <div class="bg-red-50 border-l-4 border-red-500 p-4 mb-6 rounded-r-xl flex items-center gap-3 animate-shake">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-red-500" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd" />
+        </svg>
+        <p class="text-red-700 text-sm font-bold">{{ error }}</p>
+    </div>
+    {% endif %}
+
+    <form method="POST" id="loginForm" onsubmit="return handleLogin()" class="space-y-6">
+        <div>
+            <label class="block text-xs font-bold uppercase tracking-widest text-slate-500 mb-2 ml-1">Username</label>
+            <input class="w-full p-4 bg-slate-100/50 border border-slate-200 rounded-2xl focus:ring-4 focus:ring-blue-500/10 focus:border-blue-500 focus:bg-white focus:outline-none transition-all duration-300 placeholder-slate-400" 
+                   name="username" 
+                   id="user_id_input"
+                   placeholder="Enter your username" 
+                   required>
+        </div>
+
+        <div>
+            <label class="block text-xs font-bold uppercase tracking-widest text-slate-500 mb-2 ml-1">Password</label>
+            <input class="w-full p-4 bg-slate-100/50 border border-slate-200 rounded-2xl focus:ring-4 focus:ring-blue-500/10 focus:border-blue-500 focus:bg-white focus:outline-none transition-all duration-300 placeholder-slate-400" 
+                   name="password" 
+                   type="password" 
+                   placeholder="••••••••" 
+                   required>
+        </div>
+
+        <button type="submit" class="w-full bg-slate-900 hover:bg-blue-600 text-white font-bold py-4 rounded-2xl shadow-xl shadow-slate-200 transition-all duration-300 active:scale-[0.97] flex justify-center items-center gap-2 group">
+            <span>Sign In</span>
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+        </button>
+    </form>
+
+    <div class="mt-10 pt-6 border-t border-slate-100 text-center">
+        <p class="text-slate-600 font-medium">
+            Don't have an account? <a href="/register" class="text-blue-600 font-bold hover:text-blue-700 underline-offset-4 hover:underline">Sign up for free</a>
+        </p>
+    </div>
+</div>
+
+<script>
+    function handleLogin() {
+        const user = document.getElementById('user_id_input').value;
+        if(user) {
+            localStorage.setItem('loggedUserEmail', user.trim());
+            return true; 
+        }
+        return false;
+    }
+
+    document.addEventListener("DOMContentLoaded", function() {
+        const metaUser = document.querySelector('meta[name="user-session"]').content;
+        if (metaUser && metaUser !== "") {
+            localStorage.setItem('loggedUserEmail', metaUser.trim());
+        }
+    });
+</script>
+
+</body>
+</html>

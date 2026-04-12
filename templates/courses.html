@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .course-card:hover { transform: translateY(-5px); transition: all 0.3s ease; }
+        .section-glow { border-left: 4px solid; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 p-4 md:p-8 min-h-screen">
+
+    <div class="max-w-7xl mx-auto flex justify-between items-center mb-10">
+        <div>
+            <h1 class="text-3xl font-extrabold text-slate-900 tracking-tight">Ultimate Course Roadmap</h1>
+            <p class="text-slate-500 text-sm mt-1">Master every domain with handpicked industry-standard resources.</p>
+        </div>
+        <a href="/dashboard" class="bg-white border border-slate-200 px-4 py-2 rounded-xl text-sm font-bold hover:bg-slate-100 transition-all">
+            ← Back to Dashboard
+        </a>
+    </div>
+
+    <div class="max-w-7xl mx-auto space-y-16">
+        
+        <section class="section-glow border-blue-600 pl-4">
+            <h2 class="text-2xl font-black text-slate-800 mb-6 flex items-center gap-2">Big Tech Prep (DSA & Design)</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-white p-5 rounded-3xl border border-slate-200 shadow-sm course-card">
+                    <span class="text-[10px] font-bold text-blue-600 bg-blue-50 px-2 py-1 rounded-md uppercase">DSA Masterclass</span>
+                    <h3 class="mt-3 font-bold text-md">Striver's A2Z</h3>
+                    <p class="text-slate-500 text-[11px] mt-2 mb-4">The Bible for DSA preparation.</p>
+                    <a href="https://takeuforward.org/" target="_blank" class="block text-center bg-slate-900 text-white py-2 rounded-xl text-xs font-bold">YouTube</a>
+                </div>
+                <div class="bg-white p-5 rounded-3xl border border-slate-200 shadow-sm course-card">
+                    <span class="text-[10px] font-bold text-purple-600 bg-purple-50 px-2 py-1 rounded-md uppercase">System Design</span>
+                    <h3 class="mt-3 font-bold text-md">Gaurav Sen HLD</h3>
+                    <p class="text-slate-500 text-[11px] mt-2 mb-4">Scalability and architecture.</p>
+                    <a href="https://www.youtube.com/@gkcs" target="_blank" class="block text-center bg-slate-900 text-white py-2 rounded-xl text-xs font-bold">Free Course</a>
+                </div>
+                <div class="bg-white p-5 rounded-3xl border border-slate-200 shadow-sm course-card">
+                    <span class="text-[10px] font-bold text-orange-600 bg-orange-50 px-2 py-1 rounded-md uppercase">Logic Build</span>
+                    <h3 class="mt-3 font-bold text-md">NeetCode 150</h3>
+                    <p class="text-slate-500 text-[11px] mt-2 mb-4">Most important LeetCode set.</p>
+                    <a href="https://neetcode.io/" target="_blank" class="block text-center bg-slate-900 text-white py-2 rounded-xl text-xs font-bold">Go to Web</a>
+                </div>
+                <div class="bg-white p-5 rounded-3xl border border-slate-200 shadow-sm course-card">
+                    <span class="text-[10px] font-bold text-red-600 bg-red-50 px-2 py-1 rounded-md uppercase">Low Level Design</span>
+                    <h3 class="mt-3 font-bold text-md">Concept & Coding</h3>
+                    <p class="text-slate-500 text-[11px] mt-2 mb-4">OOD & Design Patterns.</p>
+                    <a href="https://www.youtube.com/@ConceptandCoding" target="_blank" class="block text-center bg-slate-900 text-white py-2 rounded-xl text-xs font-bold">Learn LLD</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-glow border-emerald-500 pl-4">
+            <h2 class="text-2xl font-black text-slate-800 mb-6 flex items-center gap-2">Full Stack Development</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-white p-5 rounded-3xl border border-slate-200 shadow-sm course-card">
+                    <span class="text-[10px] font-bold text-emerald-600 bg-emerald-50 px-2 py-1 rounded-md uppercase">React</span>
+                    <h3 class="mt-3 font-bold text-md">Namaste React</h3>
+                    <p class="text-slate-500 text-[11px] mt-2 mb-4">Deep dive into React JS.</p>
+                    <a href="https://namastedev.com/" target="_blank" class="block text-center bg-emerald-600 text-white py-2 rounded-xl text-xs font-bold">Start Now</a>
+                </div>
+                <div class="bg-white p-5 rounded-3xl border border-slate-200 shadow-sm course-card">
+                    <span class="text-[10px] font-bold text-cyan-600 bg-cyan-50 px-2 py-1 rounded-md uppercase">Open Source</span>
+                    <h3 class="mt-3 font-bold text-md">The Odin Project</h3>
+                    <p class="text-slate-500 text-[11px] mt-2 mb-4">Completely free full stack.</p>
+                    <a href="https://www.theodinproject.com/" target="_blank" class="block text-center bg-emerald-600 text-white py-2 rounded-xl text-xs font-bold">Start Now</a>
+                </div>
+                <div class="bg-white p-5 rounded-3xl border border-slate-200 shadow-sm course-card">
+                    <span class="text-[10px] font-bold text-blue-600 bg-blue-50 px-2 py-1 rounded-md uppercase">MERN Stack</span>
+                    <h3 class="mt-3 font-bold text-md">Hitesh Choudhary</h3>
+                    <p class="text-slate-500 text-[11px] mt-2 mb-4">Projects based learning.</p>
+                    <a href="https://www.youtube.com/@HiteshChoudharyDotCom" target="_blank" class="block text-center bg-emerald-600 text-white py-2 rounded-xl text-xs font-bold">Watch</a>
+                </div>
+                <div class="bg-white p-5 rounded-3xl border border-slate-200 shadow-sm course-card">
+                    <span class="text-[10px] font-bold text-pink-600 bg-pink-50 px-2 py-1 rounded-md uppercase">Backend</span>
+                    <h3 class="mt-3 font-bold text-md">Piyush Garg</h3>
+                    <p class="text-slate-500 text-[11px] mt-2 mb-4">NodeJS & NextJS master.</p>
+                    <a href="https://www.youtube.com/@piyushgargdev" target="_blank" class="block text-center bg-emerald-600 text-white py-2 rounded-xl text-xs font-bold">Learn</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-glow border-amber-500 pl-4">
+            <h2 class="text-2xl font-black text-slate-800 mb-6 flex items-center gap-2">AI, ML & Data Science</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-white p-5 rounded-3xl border border-slate-200 shadow-sm course-card">
+                    <span class="text-[10px] font-bold text-amber-600 bg-amber-50 px-2 py-1 rounded-md uppercase">Machine Learning</span>
+                    <h3 class="mt-3 font-bold text-md">Andrew Ng (Coursera)</h3>
+                    <p class="text-slate-500 text-[11px] mt-2 mb-4">The standard for ML.</p>
+                    <a href="https://www.coursera.org/specializations/machine-learning-introduction" target="_blank" class="block text-center bg-amber-600 text-white py-2 rounded-xl text-xs font-bold">Go to Site</a>
+                </div>
+                <div class="bg-white p-5 rounded-3xl border border-slate-200 shadow-sm course-card">
+                    <span class="text-[10px] font-bold text-orange-600 bg-orange-50 px-2 py-1 rounded-md uppercase">Data Science</span>
+                    <h3 class="mt-3 font-bold text-md">Krish Naik</h3>
+                    <p class="text-slate-500 text-[11px] mt-2 mb-4">End to end Data Science.</p>
+                    <a href="https://www.youtube.com/@krishnaik06" target="_blank" class="block text-center bg-amber-600 text-white py-2 rounded-xl text-xs font-bold">YouTube</a>
+                </div>
+                <div class="bg-white p-5 rounded-3xl border border-slate-200 shadow-sm course-card">
+                    <span class="text-[10px] font-bold text-indigo-600 bg-indigo-50 px-2 py-1 rounded-md uppercase">Generative AI</span>
+                    <h3 class="mt-3 font-bold text-md">DeepLearning.AI</h3>
+                    <p class="text-slate-500 text-[11px] mt-2 mb-4">Learn LLMs and RAG.</p>
+                    <a href="https://www.deeplearning.ai/" target="_blank" class="block text-center bg-amber-600 text-white py-2 rounded-xl text-xs font-bold">Explore</a>
+                </div>
+                <div class="bg-white p-5 rounded-3xl border border-slate-200 shadow-sm course-card">
+                    <span class="text-[10px] font-bold text-green-600 bg-green-50 px-2 py-1 rounded-md uppercase">Python</span>
+                    <h3 class="mt-3 font-bold text-md">Corey Schafer</h3>
+                    <p class="text-slate-500 text-[11px] mt-2 mb-4">Python for professionals.</p>
+                    <a href="https://www.youtube.com/@coreyms" target="_blank" class="block text-center bg-amber-600 text-white py-2 rounded-xl text-xs font-bold">Learn</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-glow border-slate-800 pl-4">
+            <h2 class="text-2xl font-black text-slate-800 mb-6 flex items-center gap-2">Core CS Subjects</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-white p-5 rounded-3xl border border-slate-200 shadow-sm course-card">
+                    <span class="text-[10px] font-bold text-slate-600 bg-slate-50 px-2 py-1 rounded-md uppercase">OS/DBMS/CN</span>
+                    <h3 class="mt-3 font-bold text-md">Gate Smashers</h3>
+                    <p class="text-slate-500 text-[11px] mt-2 mb-4">Best for last minute prep.</p>
+                    <a href="https://www.youtube.com/@GateSmashers" target="_blank" class="block text-center bg-slate-800 text-white py-2 rounded-xl text-xs font-bold">Free Course</a>
+                </div>
+                <div class="bg-white p-5 rounded-3xl border border-slate-200 shadow-sm course-card">
+                    <span class="text-[10px] font-bold text-slate-600 bg-slate-50 px-2 py-1 rounded-md uppercase">Database</span>
+                    <h3 class="mt-3 font-bold text-md">SQL Zoo</h3>
+                    <p class="text-slate-500 text-[11px] mt-2 mb-4">Interactive SQL practice.</p>
+                    <a href="https://sqlzoo.net/wiki/SQL_Tutorial" target="_blank" class="block text-center bg-slate-800 text-white py-2 rounded-xl text-xs font-bold">Practice</a>
+                </div>
+                <div class="bg-white p-5 rounded-3xl border border-slate-200 shadow-sm course-card">
+                    <span class="text-[10px] font-bold text-slate-600 bg-slate-50 px-2 py-1 rounded-md uppercase">Architecture</span>
+                    <h3 class="mt-3 font-bold text-md">Computer Organization</h3>
+                    <p class="text-slate-500 text-[11px] mt-2 mb-4">NPTEL IIT Series.</p>
+                    <a href="https://nptel.ac.in/" target="_blank" class="block text-center bg-slate-800 text-white py-2 rounded-xl text-xs font-bold">Learn</a>
+                </div>
+                <div class="bg-white p-5 rounded-3xl border border-slate-200 shadow-sm course-card">
+                    <span class="text-[10px] font-bold text-slate-600 bg-slate-50 px-2 py-1 rounded-md uppercase">Java/C++</span>
+                    <h3 class="mt-3 font-bold text-md">Kunals Kushwaha</h3>
+                    <p class="text-slate-500 text-[11px] mt-2 mb-4">Complete Java Roadmap.</p>
+                    <a href="https://www.youtube.com/@KunalKushwaha" target="_blank" class="block text-center bg-slate-800 text-white py-2 rounded-xl text-xs font-bold">YouTube</a>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <div class="max-w-7xl mx-auto text-center mt-20 pb-10 border-t border-slate-200 pt-10">
+        <p class="text-slate-400 text-sm">Skills speak louder than degree. Happy Learning! ✨</p>
+    </div>
+
+</body>
+</html>

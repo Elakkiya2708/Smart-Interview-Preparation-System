@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Prep | Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; letter-spacing: -0.01em; }
+        
+        /* Standardized Card Style */
+        .module-card {
+            background: white;
+            border: 1px solid #f1f5f9;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            height: 180px; /* Uniform Height */
+            padding: 2rem;
+            border-radius: 1.5rem;
+        }
+
+        .module-card:hover {
+            transform: translateY(-5px);
+            border-color: #3b82f6; /* Blue border on hover */
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        .nav-link:hover { background-color: #f8fafc; color: #2563eb; }
+    </style>
+</head>
+<body class="flex bg-[#fbfcfd] min-h-screen text-[#1e293b]">
+
+    <aside class="w-72 bg-white border-r border-slate-100 hidden lg:flex flex-col fixed h-full z-10">
+        <div class="p-8">
+            <h2 class="text-xl font-black text-[#0f172a] tracking-tighter">SMART<span class="text-blue-600">PREP</span></h2>
+        </div>
+        
+        <nav class="flex-1 px-4 space-y-1">
+            <p class="text-[10px] font-bold text-slate-400 uppercase tracking-[0.2em] mb-4 px-4">Navigation</p>
+            <a href="/dashboard" class="flex items-center gap-3 px-4 py-3 rounded-xl bg-blue-600 text-white font-semibold shadow-lg shadow-blue-100">
+                Dashboard
+            </a>
+            <a href="/profile" class="nav-link flex items-center gap-3 px-4 py-3 rounded-xl text-slate-500 font-medium transition-all">Profile</a>
+            <a href="/notes" class="nav-link flex items-center gap-3 px-4 py-3 rounded-xl text-slate-500 font-medium transition-all">My Notes</a>
+            <a href="/favorites" class="nav-link flex items-center gap-3 px-4 py-3 rounded-xl text-slate-500 font-medium transition-all">Favorites</a>
+        </nav>
+
+        <div class="p-8 border-t border-slate-50">
+            <a href="/logout" class="text-sm font-bold text-red-500 hover:text-red-700 transition-colors">Logout Account</a>
+        </div>
+    </aside>
+
+    <main class="flex-1 lg:ml-72 p-8 md:p-12">
+        
+        <header class="flex flex-col md:flex-row justify-between items-start md:items-center mb-12 gap-6">
+            <div>
+                <h1 class="text-3xl font-extrabold text-[#0f172a] tracking-tight">System Dashboard</h1>
+                <p class="text-slate-400 text-sm font-medium mt-1">Hello, pick a module to start your preparation.</p>
+            </div>
+
+            <div class="flex items-center gap-4">
+                <div class="flex items-center gap-3 bg-white p-1.5 rounded-2xl border border-slate-100">
+                    <div class="flex items-center gap-2 px-3 py-1.5 bg-orange-50/50 rounded-xl">
+                        <span class="text-xs">🔥</span>
+                        <span id="streak-count" class="font-bold text-orange-600 text-[13px]">1</span>
+                    </div>
+                    <div class="flex items-center gap-2 px-3 py-1.5 bg-yellow-50/50 rounded-xl">
+                        <span class="text-xs">💰</span>
+                        <span id="coin-count" class="font-bold text-yellow-700 text-[13px]">20</span>
+                    </div>
+                </div>
+                <button id="checkin-btn" onclick="dailyCheckIn()" class="bg-[#111827] text-white px-6 py-3 rounded-xl text-[12px] font-bold hover:bg-black transition-all active:scale-95 shadow-lg shadow-slate-200">
+                    Claim Reward
+                </button>
+            </div>
+        </header>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            
+            <a href="/company_questions" class="module-card group">
+                <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Repository</span>
+                <h3 class="text-[17px] font-bold text-[#0f172a] group-hover:text-blue-600">Company Qns</h3>
+            </a>
+
+            <a href="/domain" class="module-card group">
+                <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Technical</span>
+                <h3 class="text-[17px] font-bold text-[#0f172a] group-hover:text-blue-600">Domain Prep</h3>
+            </a>
+
+            <a href="/coding" class="module-card group">
+                <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Assessment</span>
+                <h3 class="text-[17px] font-bold text-[#0f172a] group-hover:text-blue-600">Coding Lab</h3>
+            </a>
+
+            <a href="/mock_interview" class="module-card group">
+                <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Interactive</span>
+                <h3 class="text-[17px] font-bold text-[#0f172a] group-hover:text-blue-600">Mock AI Interview</h3>
+            </a>
+
+            <a href="/hr" class="module-card group">
+                <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Behavioral</span>
+                <h3 class="text-[17px] font-bold text-[#0f172a] group-hover:text-blue-600">HR Questions</h3>
+            </a>
+
+            <a href="/resume_builder" class="module-card group">
+                <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Career Tools</span>
+                <h3 class="text-[17px] font-bold text-[#0f172a] group-hover:text-blue-600">CV Builder</h3>
+            </a>
+
+            <a href="/resume_analyzer" class="module-card group">
+                <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Analytics</span>
+                <h3 class="text-[17px] font-bold text-[#0f172a] group-hover:text-blue-600">CV Analyze</h3>
+            </a>
+
+            <a href="/courses" class="module-card group">
+                <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Education</span>
+                <h3 class="text-[17px] font-bold text-[#0f172a] group-hover:text-blue-600">Learning Academy</h3>
+            </a>
+
+        </div>
+    </main>
+
+    <script>
+    function updateDisplay() {
+        // LocalStorage-la irundhu values-ai get pannu
+        const coins = localStorage.getItem('userCoins') || 20;
+        const streak = localStorage.getItem('userStreak') || 1;
+        
+        // UI-la update pannu
+        const coinElem = document.getElementById('coin-count');
+        const streakElem = document.getElementById('streak-count');
+        const btn = document.getElementById('checkin-btn');
+
+        if(coinElem) coinElem.innerText = coins;
+        if(streakElem) streakElem.innerText = streak;
+
+        // Button claim panna mudiyaadha maari disable pannu
+        const lastClaim = localStorage.getItem('lastClaimDate');
+        const today = new Date().toDateString();
+        
+        if (lastClaim === today && btn) {
+            btn.innerText = "Claimed ✓";
+            btn.disabled = true;
+            btn.style.opacity = "0.5";
+            btn.style.cursor = "not-allowed";
+        }
+    }
+
+    function dailyCheckIn() {
+        const today = new Date();
+        const todayString = today.toDateString();
+        const lastClaim = localStorage.getItem('lastClaimDate');
+
+        if (lastClaim === todayString) {
+            alert("Inaiku claim pannitinga!");
+            return;
+        }
+
+        // --- STREAK CALCULATION ---
+        let currentStreak = parseInt(localStorage.getItem('userStreak') || 1);
+        
+        if (lastClaim) {
+            const lastDate = new Date(lastClaim);
+            const diffTime = Math.abs(today - lastDate);
+            const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+
+            if (diffDays === 1) {
+                // Correct-ah next day claim panna streak +1
+                currentStreak += 1;
+            } else if (diffDays > 1) {
+                // Gap vizhundha streak reset to 1
+                currentStreak = 1;
+            }
+        }
+
+        // --- UPDATE DATA ---
+        let currentCoins = parseInt(localStorage.getItem('userCoins') || 20);
+        localStorage.setItem('userCoins', currentCoins + 10);
+        localStorage.setItem('userStreak', currentStreak);
+        localStorage.setItem('lastClaimDate', todayString);
+
+        updateDisplay();
+        alert("Success! Streak: " + currentStreak + " 🔥");
+    }
+
+    // Page load aagum pothu execute aagum
+    document.addEventListener('DOMContentLoaded', updateDisplay);
+</script>
+</body>
+</html>
